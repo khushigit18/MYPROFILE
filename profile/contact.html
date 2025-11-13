@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+  <meta name="generator" content="Hugo 0.72.0">
+  <title>Contact</title>
+
+  <link rel="canonical" href="https://v5.getbootstrap.com/docs/5.0/examples/album/">
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous"> 
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js" integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<style>
+     
+    .img{
+        margin-top: 3px;
+        margin-left: 90px;
+        margin-right: 60px;
+        height: 900px;
+        border: 4px solid black;
+        border-radius: 4px;
+        width: 600px;         
+}
+body {
+  background-color: #e4e3f5;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+.text-white.align-text-right p {
+    display: flex;
+    gap: 36px;            /* space between buttons — adjust as needed */
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0; 
+    padding-right: 30px;           /* remove default p margin */
+  }
+
+/* Navbar Base */
+.navbar {
+  background: #f2f1f4;
+  border-bottom: 2px solid #302b63;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Blue Gradient Animated Border for Brand */
+.animated-border {
+  position: relative;
+  padding: 8px 15px;
+  color: #302b63;
+  font-weight: bold;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  text-transform: uppercase;
+  background: linear-gradient(#fff, #fff) padding-box,
+              linear-gradient(90deg, #2575fc, #6a11cb, #2575fc) border-box;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 2px;
+  background: linear-gradient(120deg, #2575fc, #6a11cb, #2575fc);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Collapsible Background with Animated Lines */
+.bg-blue-animate {
+  position: relative;
+  background: linear-gradient(135deg, rgba(37,117,252,0.15), rgba(106,17,203,0.15));
+  overflow: hidden;
+}
+
+.bg-blue-animate::before,
+.bg-blue-animate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,153,255,0.1) 0px,
+    rgba(0,153,255,0.3) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: moveLines 8s linear infinite;
+}
+
+.bg-blue-animate::after {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,153,255,0.1) 0px,
+    rgba(0,153,255,0.3) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation-delay: 2s;
+}
+
+@keyframes moveLines {
+  0% { transform: translateX(0) translateY(0); }
+  100% { transform: translateX(-50px) translateY(-50px); }
+}
+
+/* Text inside collapse */
+.bg-blue-animate .container {
+  position: relative;
+  z-index: 2;
+}
+.profiles:hover{
+  transform: scale(1.1);
+  transition: 0.3s;
+  
+}
+
+.main-container{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  padding: 20px 20px 20px 20px;
+}
+.navbar-toggler {
+  background-color: #f4f3f6;
+ border: 2px solid #4e318d !important;  /* Blue shade */
+}
+
+/* Change the color of the three inside lines */
+.navbar-toggler-icon {
+  background-image: none; /* remove default Bootstrap icon */
+  position: relative;
+  width: 22px;
+  height: 2px;
+  background-color: #202f48; /* Blue line color */
+  display: inline-block;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Create the top and bottom lines */
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background-color: #1d2c47; /* Blue color for all lines */
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Spacing between lines */
+.navbar-toggler-icon::before {
+  top: -6px;
+}
+.navbar-toggler-icon::after {
+  top: 6px;
+}
+
+/* ---------- CONTACT PAGE RESPONSIVENESS ---------- */
+
+/* Center the form nicely on all devices */
+.video-container .container {
+  max-width: 600px;
+  margin: 40px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Adjust form inputs and labels */
+form .form-control {
+  border: 1px solid #302b63;
+  border-radius: 8px;
+  background-color: #f9f9fc;
+}
+
+form .form-control:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 5px rgba(106, 17, 203, 0.4);
+}
+
+/* Fix submit button look */
+form .btn {
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Hover effect for submit */
+form .btn:hover {
+  background-color: #4b2b8f;
+}
+
+/* Profiles (footer icons) hover */
+.profiles img {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profiles img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+/* ------------ TABLET SCREENS -------------- */
+@media (max-width: 992px) {
+  .text-white.align-text-right p {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .navbar-toggler {
+    margin-left: auto;
+  }
+
+  form .btn {
+    font-size: 1rem;
+  }
+
+  .video-container .container {
+    width: 85%;
+  }
+}
+
+/* ------------ MOBILE SCREENS -------------- */
+@media (max-width: 600px) {
+  /* Header & Buttons */
+  .text-white.align-text-right p {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-right: 0;
+  }
+
+  .text-white.align-text-right a {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  /* Form adjustments */
+  .video-container .container {
+    width: 90%;
+    padding: 20px 15px;
+  }
+
+  form .form-label {
+    font-size: 0.95rem;
+  }
+
+  /* Footer icons */
+  footer .profiles {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  footer .profiles img {
+    width: 40px;
+    height: 40px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 10px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+<header class="navbar border-radius-5 rounded bg-light"
+  style=" background-color: rgb(58, 58, 137); color: #f2f2f5;">
+    <div class="collapse" id="navbarHeader">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-8 col-md-7 py-4">
+            <h4 style="color: #302b63; "></h4><u></u></h4>
+            <p style=" color: #302b63; ">B.Tech student in AI & ML at KIT Kanpur, passionate about AI-powered solutions and frontend development. Skilled in HTML, Tailwind CSS, Python, Django and data visualization. I enjoy turning complex data into user-friendly interfaces and aim to contribute to impactful, real-world tech projects.</p>
+          </div>
+          <div class="col-sm-4 offset-md-1 py-4">
+            <h4 style="color: #302b63; "><b>Contact</b></h4>
+            <ul class="list-unstyled">
+              <li><a href="https://github.com/khushigit18" style="color: #302b63; ">check on github</a></li>
+              <li><a href="https://www.linkedin.com/in/khushi-gupta-6b5727262/" style="color: #302b63; ">connect on linkedin</a></li>
+              <li><a href="khhushig18@gmail.com" style="color: #302b63; ">Email me</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="navbar shadow-sm ">
+      <div class="container">
+        <a href="#" class="navbar-brand d-flex align-items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentcolor"
+          stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="mr-2"
+            viewBox="0 0 24 24">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" /></svg>
+            <strong style="color: #302b63;">Album</strong>
+          </a>
+          <button class="navbar-toggler btn-color-success" type="button " data-toggle="collapse" data-target="#navbarHeader"
+          aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </div>
+    <div class="text-white align-text-right">
+      <p>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="../index.html">Home</a> 
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="certificate.html">Certificate</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4" href="resume.html">My Resume</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="projects.html"> Projects</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="contact.html">Contact Me</a>
+      </p>
+    </div>
+  </header>
+      
+    <main>
+      <div class="video-container">
+        <!-- <img src="/profile/profile images videaos/dibbble_02.gif" class="bg-video">   -->
+        <div class="container center" style="background-color: rgb(34, 33, 33); border-spacing:5px; border-color: aliceblue;">
+            <div class=" border bg-light p-5 mt-5 showPopup(event)">
+              <form onsubmit="showPopup(event)">
+                    <div class="mb-3 form-control">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder=" name" required>
+                      </div>
+                    <div class="mb-3 form-control">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="email id" required>
+                    </div>
+                    <div class="mb-3 form-control ">
+                      <label for="message" class="form-label">Message</label>
+                      <textarea class="form-control" id="message" rows="3"
+                      placeholder="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="color: #f4f3f9; background-color: #302b63;">Submit</button>
+                  </form>
+                  
+                  
+                </div>
+              </div>
+            </div>
+    </main>
+  <footer class="text-white py-5 " style="background-color: #17174e;">
+        <div class="container">
+       
+    <div class="text-footer"> 
+             <div class="profiles " style="padding-top: 1px; align-items: center; justify-content: center; display: flex; gap: 50px;">
+  <a href="https://github.com/khushigit18" target="_blank">
+    <img src="profile images videaos/github_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://www.linkedin.com/in/khushi-gupta-6b5727262/" target="_blank">
+    <img src="profile images videaos/linked_in_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://wa.me/916307057363" target="_blank">
+    <img src="profile images videaos/whatsapp_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://web.telegram.org/k/" target="_blank">
+    <img src="profile images videaos/talegram_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="mailto:khhushig18@gmail.com" target="_blank">
+    <img src="profile images videaos/mail_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+</div>
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+     emailjs.init("DuR3NsGkuDAB41M65"); // from EmailJS dashboard
+  })();
+
+  function showPopup(event) {
+    event.preventDefault();
+
+    emailjs.send("service_c1v85cq", "template_mg28qmr", {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value,
+      message: document.getElementById("message").value
+    })
+    .then(function(response) {
+       alert("✅ Form submitted and email sent!");
+    }, function(error) {
+       alert("❌ Failed to send email: " + error.text);
+    });
+  }
+   
+  
+
+</script>
+
+
+<!-- <script>
+    function showPopup(event) {
+      event.preventDefault(); // prevent actual form submission
+      alert( "Form submitted successfully!");
+     
+    }
+  </script> -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"></script>
+</body>
+</html>
+
+
+            

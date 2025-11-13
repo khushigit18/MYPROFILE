@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> My Profile</title>
+<link rel="canonical" href="https://v5.getbootstrap.com/docs/5.0/examples/album/">
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous"> 
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js" integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+    <style type="text/css">
+
+
+        body {
+            background-color: rgb(250, 247, 255);
+        }
+
+    
+        .card {
+          color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 100px 20px;
+            width: auto;
+            height: 150px;
+          }
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.profiles img {
+  width: 50px;
+  height: 50px;
+  max-width: 100%;
+  transition: transform 0.3s;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  /* Use min-height and allow scrolling so content (avatar) isn't clipped on small screens */
+  min-height: 100vh;
+  overflow: auto;
+}
+
+.main-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 100vh;
+  flex-wrap: wrap;
+  padding: 0 6%;
+}
+
+.content {
+  max-width: 600px;
+  animation: slideIn 1.2s ease-in-out forwards;
+}
+
+.name {
+  font-size: 6rem;
+  background: linear-gradient(90deg,white , #9a5dfb, white, #ef40b5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.tagline {
+  font-size: 2.5rem;
+  margin-top: 1rem;
+  line-height: 2.3rem;
+  background: linear-gradient(90deg, #fa9aca, #a1a1fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #00f5a0, #00d9f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600;
+}
+
+.avatar-container {
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+.avatar {
+  width: 350px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+.explore-btn {
+  margin-top: 2rem;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.explore-btn:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+}
+ 
+/* Animations */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Responsive Fixes */
+@media (max-width: 992px) {
+  .main-section {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 40px 5%;
+    height: auto;
+  }
+
+  .avatar {
+    width: 70%;
+    max-width: 280px;
+    margin-top: 2rem;
+  }
+
+  .name {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+
+  .tagline {
+    font-size: 1.4rem;
+    line-height: 1.8rem;
+  }
+
+  .explore-btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .profiles {
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .name {
+    font-size: 2.3rem;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+  }
+
+  .navbar {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .avatar {
+    width: 85%;
+    max-width: 240px;
+  }
+}
+
+ .text-white.align-text-right p {
+    display: flex;
+    gap: 36px;            /* space between buttons — adjust as needed */
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0; 
+    padding-right: 30px;           /* remove default p margin */
+  }
+ /* Change the border color of the navbar toggler */
+
+/* Change the color of the three inside lines */
+
+
+  .img{
+        margin-top: 3px;
+        margin-left: 90px;
+        margin-right: 60px;
+        height: 900px;
+        border: 4px solid black;
+        border-radius: 4px;
+        width: 600px;         
+}
+body {
+  background-color: #e4e3f5;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+.text-white.align-text-right p {
+    display: flex;
+    gap: 36px;            /* space between buttons — adjust as needed */
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0; 
+    padding-right: 30px;           /* remove default p margin */
+  }
+
+/* Navbar Base */
+.navbar {
+  background: #f2f1f4;
+  border-bottom: 2px solid #302b63;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Blue Gradient Animated Border for Brand */
+.animated-border {
+  position: relative;
+  padding: 8px 15px;
+  color: #302b63;
+  font-weight: bold;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  text-transform: uppercase;
+  background: linear-gradient(#fff, #fff) padding-box,
+              linear-gradient(90deg, #2575fc, #6a11cb, #2575fc) border-box;
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  padding: 2px;
+  background: linear-gradient(120deg, #2575fc, #6a11cb, #2575fc);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Collapsible Background with Animated Lines */
+.bg-blue-animate {
+  position: relative;
+  background: linear-gradient(135deg, rgba(37,117,252,0.15), rgba(106,17,203,0.15));
+  overflow: hidden;
+}
+
+.bg-blue-animate::before,
+.bg-blue-animate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,153,255,0.1) 0px,
+    rgba(0,153,255,0.3) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation: moveLines 8s linear infinite;
+}
+
+.bg-blue-animate::after {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,153,255,0.1) 0px,
+    rgba(0,153,255,0.3) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  animation-delay: 2s;
+}
+
+@keyframes moveLines {
+  0% { transform: translateX(0) translateY(0); }
+  100% { transform: translateX(-50px) translateY(-50px); }
+}
+
+/* Text inside collapse */
+.bg-blue-animate .container {
+  position: relative;
+  z-index: 2;
+}
+
+.profiles img:hover {
+  transform: scale(1.1);
+}
+
+.main-container{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  padding: 20px 20px 20px 20px;
+}
+.navbar-toggler {
+  background-color: #f4f3f6;
+ border: 2px solid #4e318d !important;  /* Blue shade */
+}
+
+/* Change the color of the three inside lines */
+.navbar-toggler-icon {
+  background-image: none; /* remove default Bootstrap icon */
+  position: relative;
+  width: 22px;
+  height: 2px;
+  background-color: #202f48; /* Blue line color */
+  display: inline-block;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Create the top and bottom lines */
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background-color: #1d2c47; /* Blue color for all lines */
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Spacing between lines */
+.navbar-toggler-icon::before {
+  top: -6px;
+}
+.navbar-toggler-icon::after {
+  top: 6px;
+}
+</style>
+</head>
+<body>
+
+  <!-- <video class="bg-video" src="/profile/profile images videaos/ai with ml workshop certificate.jpg" type="video.gif" muted loop id="bg-video"autoplay >here i am </video> -->
+  <header class="navbar border-radius-5 rounded bg-light"
+  style="color: rgb(58, 58, 137);">
+    <div class="collapse" id="navbarHeader">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-8 col-md-7 py-4">
+            <h4 style="color: #302b63; "></h4><u></u></h4>
+            <h1 >Introduction</h1>
+            <p style="color: #302b63; ">B.Tech student in AI & ML at KIT Kanpur, passionate about AI-powered solutions and frontend development. Skilled in HTML, Tailwind CSS, Python, Django and data visualization. I enjoy turning complex data into user-friendly interfaces and aim to contribute to impactful, real-world tech projects.</p>
+          </div>
+          <div class="col-sm-4 offset-md-1 py-4">
+            <h4 style="color: #302b63; "><u>Contact</u></h4>
+            <ul class="list-unstyled">
+              <li><a href="https://github.com/khushigit18" style="color: #302b63; ">check on github</a></li>
+              <li><a href="https://www.linkedin.com/in/khushi-gupta-6b5727262/" style="color: #302b63; ">connect on linkedin</a></li>
+              <li><a href="khhushig18@gmail.com" style="color: #302b63; ">Email me</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="navbar shadow-sm ">
+      <div class="container">
+        <a href="#" class="navbar-brand d-flex align-items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentcolor"
+          stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" class="mr-2"
+            viewBox="0 0 24 24">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" /></svg>
+            <strong style="color: #302b63;">Album</strong>
+          </a>
+          <button class="navbar-toggler btn-color-success" type="button " data-toggle="collapse" data-target="#navbarHeader"
+          aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </div>
+    <div class="text-white align-text-right">
+      <p>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="index.html">Home</a> 
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="profile/certificate.html">Certificate</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4" href="profile/resume.html">My Resume</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="profile/projects.html"> Projects</a>
+        <a style=" color: #302b63; border-radius: 5px; border-color: #302b63;" class="btn btn-color-success  hover h4 g-3" href="profile/contact.html">Contact Me</a>
+      </p>
+    </div>
+  </header>
+  
+        <main class="main-section">
+    <div class="content">
+      <h1 class="name color-white">Khushi Gupta</h1>
+      <p class="tagline">
+        "Exploring Tomorrow's Technology Today: <br>
+        A Tech Student’s Journey into <span class="highlight">Innovation</span>"
+      </p>
+     
+        <div class="profiles " style="padding-top: 50px; align-items: center; justify-content: center; display: flex; gap: 50px;">
+  <a href="https://github.com/khushigit18" target="_blank">
+    <img src="profile/profile images videaos/github_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://www.linkedin.com/in/khushi-gupta-6b5727262/" target="_blank">
+    <img src="profile/profile images videaos/linked_in_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://wa.me/916307057363" target="_blank">
+    <img src="profile/profile images videaos/whatsapp_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="https://web.telegram.org/k/" target="_blank">
+    <img src="profile/profile images videaos/talegram_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+  <a href="mailto:khhushig18@gmail.com" target="_blank">
+    <img src="profile/profile images videaos/mail_logo-removebg-preview.png" alt="" width="50" height="50" >
+  </a>
+</div>
+     
+    </div>
+
+    <div class="avatar-container">
+      <!-- Encode the space in the filename to avoid any path issues in different browsers/viewports -->
+      <img src="profile/profile images videaos/avatar%20pic.jpg" alt="Khushi Avatar" class="avatar" />
+    </div>
+  </main>        
+            
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+crossorigin="anonymous">
+ document.addEventListener('DOMContentLoaded', function() {
+      var video = document.getElementById('bg-video');
+      if (video) {
+        video.playbackRate = 0.7; // Change this value as needed
+      }
+    });
+</script>
+</body>
+    </html>
